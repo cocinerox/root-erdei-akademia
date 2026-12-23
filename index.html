@@ -92,7 +92,9 @@ ul.clean li{margin:.25em 0}
 .bubble{position:relative;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:11px 16px;max-width:680px;box-shadow:3px 3px 0 var(--ink);margin-bottom:22px}
 .bubble:before{content:"";position:absolute;left:-13px;bottom:14px;border:11px solid transparent;border-right-color:var(--ink);border-left:0}
 .bubble:after{content:"";position:absolute;left:-9px;bottom:16px;border:9px solid transparent;border-right-color:#fff;border-left:0}
-.bubble .who{color:#a8561f}
+.bubble .who,.bub .who{color:#a8561f}
+.bub{position:absolute;left:50%;top:calc(100% + 11px);translate:-50% 0;color:var(--ink);width:max-content;max-width:min(560px,calc(100vw - 24px));display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:8px 14px 8px 8px;box-shadow:3px 3px 0 var(--ink);pointer-events:none}
+.bub svg{width:46px;height:46px;flex:none}
 .pop{animation:pop .38s}
 
 /* gombok */
@@ -593,6 +595,7 @@ details.gd summary{cursor:pointer;font-weight:800}
     <div class="makkbox" id="makkBox" title="Összegyűjtött makkok"><svg class="ico" aria-hidden="true"><use href="#i-makk"/></svg><span id="makkN">0</span></div>
     <button class="tbtn" id="glossBtn" title="Magyar–angol szószedet">📖 <span>Szótár</span></button>
   </div>
+  <div class="bub" id="bub" aria-hidden="true" hidden></div>
 </header>
 
 <div class="wrap">
@@ -705,7 +708,18 @@ function mountNarr(root){
   var b=$('.squirrel',root); if(!b) return; var k=rnd(TIPS.length);
   b.addEventListener('click',function(){k=(k+1)%TIPS.length; say(root,TIPS[k]); restart(b,'hop');});
 }
-function say(root,html){var s=$('.say',root); if(!s) return; s.innerHTML=html; restart($('.bubble',root),'pop');}
+function kigorgott(b){return b.getBoundingClientRect().bottom<$('.top').offsetHeight;}
+function say(root,html){
+  var s=$('.say',root),b=$('.bubble',root); if(!s) return; s.innerHTML=html; restart(b,'pop');
+  buborek(kigorgott(b)?html:''); /* ha a buborék kigörgött a képből, a fejléc alatt is megjelenik */
+}
+var bubIdo;
+function buborek(html){
+  var t=$('#bub'); clearTimeout(bubIdo); t.hidden=!html; if(!html) return;
+  t.innerHTML='<svg viewBox="0 0 120 120"><use href="#moric"/></svg><div><b class="who">Móric:</b> '+html+'</div>'; restart(t,'pop');
+  bubIdo=setTimeout(function(){t.hidden=true;},4000+html.length*55);
+}
+window.addEventListener('scroll',function(){var b=$('.bubble'); if(b&&!$('#bub').hidden&&!kigorgott(b)) buborek('');},{passive:true}); /* visszagörgetve ne legyen belőle kettő */
 
 /* ===================== Stepper ===================== */
 function stepper(key,val){return '<span class="stepper" data-k="'+key+'"><button type="button" data-d="-1" aria-label="kevesebb">−</button><b>'+val+'</b><button type="button" data-d="1" aria-label="több">+</button></span>';}
@@ -1559,14 +1573,14 @@ add({id:'macska',group:'frakcio',no:'A',icon:'🐈',color:'var(--cat)',title:'Ma
       msg('🌅 Pirkadat: minden fűrészmalom mellé került 1 fa ('+got.join(', ')+'). Jöhet a Nappal: 3 akciód van!','good'); return;
     }
     if(S.phase!=='nappal') return;
-    if(S.mode==='march'&&a!=='march'){S.mode=null;S.sel=null;}
     if(a==='bird'){
       var bi=S.hand.indexOf('madar'); if(bi<0){msg('Nincs madárlap a kezedben.','bad');return;}
-      S.hand.splice(bi,1);S.act++;S.tot++;draw();
+      S.hand.splice(bi,1);if(S.card===bi)S.card=null;else if(S.card>bi)S.card--; /* a túlórához kijelölt lap helye is változik */
+      S.act++;S.tot++;draw();
       msg('🦅 Elköltöttél egy madárlapot: <b>+1 akció</b>! Ez nem akció része, bármikor megteheted a Nappal során.','good');return;
     }
     if(a==='este'){
-      S.mode=null;S.phase='este';var bonus=(S.trk.r>2?1:0)+(S.trk.r>4?1:0),n=1+bonus;
+      S.mode=null;S.sel=null;S.phase='este';var bonus=(S.trk.r>2?1:0)+(S.trk.r>4?1:0),n=1+bonus;
       for(var i=0;i<n;i++)S.hand.push(pick(['roka','nyul','eger','roka','nyul','eger','madar']));
       var extra=S.hand.length-5; draw();
       msg('🌙 Este: húzol <b>'+n+'</b> lapot (1 alap'+(bonus?' + '+bonus+' a felfedett kártyaszimbólum'+(bonus>1?'ok':'')+' miatt':'')+').'+(extra>0?' Most '+S.hand.length+' lap van a kezedben, ezért eldobsz '+extra+' lapot, hogy 5 maradjon.':'')+' A kör véget ért. Válassz egy másik küldetést, vagy kezdd újra!','good');
@@ -1574,8 +1588,9 @@ add({id:'macska',group:'frakcio',no:'A',icon:'🐈',color:'var(--cat)',title:'Ma
       return;
     }
     if(S.act<=0){noAct();return;}
+    if(a==='recruit'&&S.recruited){msg('🚫 Toborozni körönként csak <b>egyszer</b> lehet – akkor sem többször, ha van még akciód.','bad');return;}
+    if(S.mode==='march'&&a!=='march'){S.mode=null;S.sel=null;} /* csak végrehajtható akció szakítja meg a menetelést */
     if(a==='recruit'){
-      if(S.recruited){msg('🚫 Toborozni körönként csak <b>egyszer</b> lehet – akkor sem többször, ha van még akciód.','bad');return;}
       var total=0,where=[];Object.keys(S.cl).forEach(function(k){total+=S.cl[k].c;});
       Object.keys(S.cl).forEach(function(k){S.cl[k].b.forEach(function(t){if(t==='r'&&total<25){S.cl[k].c++;total++;where.push(k);}});});
       S.act--;S.recruited=true;S.mode=null;draw();where.forEach(function(k){floaty('+1 🐈',clEl(k));});
@@ -2809,7 +2824,7 @@ function show(ch){
   main.innerHTML='<article class="chapter"><div class="kicker">'+kicker+'</div><h1>'+(ch.icon?'<span class="h-ico">'+ch.icon+'</span>':'')+ch.title+'</h1>'+(ch.say?narr(ch.say):'')+ch.body()+(ch.quiz?quizHTML(ch):'')+
    '<nav class="pager">'+(prev?'<a class="btn" href="#'+prev.id+'">← '+prev.title+'</a>':'<span></span>')+(next?'<a class="btn primary" href="#'+next.id+'">'+next.title+' →</a>':'')+'</nav></article>';
   $$('.side a').forEach(function(a){a.classList.toggle('on',a.dataset.id===ch.id);});
-  mountNarr(main); if(ch.mount) ch.mount(main); if(ch.quiz) mountQuiz(main,ch);
+  mountNarr(main); buborek(''); if(ch.mount) ch.mount(main); if(ch.quiz) mountQuiz(main,ch);
   document.title=ch.title+' · Root – Erdei Akadémia';
   window.scrollTo(0,0);
   var on=$('.side a.on'); if(on&&window.innerWidth<900){var nav=$('#side');nav.scrollLeft=on.offsetLeft-nav.clientWidth/2+on.clientWidth/2;}
