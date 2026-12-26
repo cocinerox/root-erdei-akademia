@@ -241,6 +241,9 @@ table.mx td:last-child{border-radius:0 10px 10px 0}
 .bc-bot{display:flex;gap:6px;padding:8px;align-items:flex-end;background:#efe2c2;font-size:13px;line-height:1.3}
 .bc-cost{display:flex;flex-direction:column;gap:2px;background:#fff;border-radius:8px;padding:3px}
 .bc-cost .ico{width:20px;height:20px}
+.bc-top .bc-cost{flex-direction:row;margin-left:auto}
+.bc-top .bc-cost .ico{width:16px;height:16px}
+.bc-txt b{display:block;font-family:Georgia,serif;font-size:14px}
 .hot{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font:800 13px system-ui;display:grid;place-items:center;font-style:normal;box-shadow:0 0 0 3px #fff;animation:glow2 2s infinite}
 ol.legend{flex:1;min-width:240px;margin:0;padding-left:22px}
 ol.legend li{margin:.35em 0}
@@ -840,7 +843,7 @@ add({id:'elemek',group:'alap',no:3,icon:'♟️',title:'Bábuk és jelzők',
  '<div class="piece"><div class="vis"><span class="sq" style="background:#f4c9a5">🪚</span><span class="sq" style="background:#cfe0f5">🪺</span></div><h3>Épület</h3><p>Négyzet alakú lapkák. <b>Építéshelyet foglalnak</b>, és <b>számítanak az uralomnál</b>. A frakciótábla sávjáról balról jobbra veszed le őket; ha leveszik, a sáv jobb szélső üres helyére kerülnek vissza.</p></div>'+
  '<div class="piece"><div class="vis"><span class="rd" style="background:#d9b98d">🪵</span><span class="rd" style="background:#d8eed5">✊</span></div><h3>Jelző</h3><p>Kerek lapkák (pl. fa, szimpátia, erőd). <b>Nem</b> foglalnak építéshelyet, és <b>nem</b> számítanak az uralomnál.</p></div>'+
  '<div class="piece"><div class="vis">'+ico('p-kosza','c-kosza meep')+'</div><h3>Csavargóbábu</h3><p>Mozog és harcol, de <b>nem harcos</b>: nem számít az uralomnál, és semmi sem veheti le a térképről. Halhatatlan csavargó.</p></div>'+
- '<div class="piece"><div class="vis" style="font-size:28px">🥾🎒🗡️🫖</div><h3>Tárgyak</h3><p>Csizma, zsák, íjpuska, kalapács, kard, tea és pénzkupac: ezeket gyártással szerezheted meg, és pontot érnek. A Csavargó ezekkel cselekszik. Neki fáklyája is van, azt viszont nem lehet gyártani.</p></div>'+
+ '<div class="piece"><div class="vis" style="font-size:28px">🥾🎒🗡️🫖</div><h3>Tárgyak</h3><p>Csizma, zsák, számszeríj, kalapács, kard, tea és pénzkupac: ezeket gyártással szerezheted meg, és pontot érnek. A Csavargó ezekkel cselekszik. Neki fáklyája is van, azt viszont nem lehet gyártani.</p></div>'+
  '<div class="piece"><div class="vis"><span class="sq" style="background:#9c8462;color:#fff;font-weight:900">R</span></div><h3>Romok</h3><p>Építéshelyet foglalnak. Ha a Csavargó is játszik, tárgyak lapulnak alattuk, és ő kiáshatja őket.</p></div>'+
  '</div></div>'+
  '<div class="card"><h2>🎯 Bábu-bingó</h2><p>Kattintással állítsd be: <b>Igen</b> vagy <b>Nem</b>? Aztán ellenőrizd!</p>'+
@@ -1010,9 +1013,9 @@ add({id:'kartyak',group:'alap',no:6,icon:'🃏',title:'Kártyák',
  say:'A kártya az Erdő pénze. Ezzel fizetsz munkáért, szívességért, és néha egy kis „önkéntes” adományért is.',
  body:function(){return ''+
  '<div class="card"><h2>Egy kártya anatómiája</h2><p>A közös pakli 54 lapos. Minden lapnak van egy <b>típusa</b>: '+sn('roka')+', '+sn('nyul')+', '+sn('eger')+' – és egy negyedik is: '+sn('madar')+'. A legtöbb lapot <b>le is gyárthatod</b> (erről a következő fejezetben lesz szó).</p>'+
- '<div class="anat"><div class="bigcard" aria-hidden="true"><div class="bc-top">'+suit('roka')+'<b>Kétélű kard</b></div><div class="bc-art">🗡️</div><div class="bc-bot"><span class="bc-cost">'+suit('roka')+suit('roka')+'</span><span>Tárgy: <b>kard</b><br>Gyártáskor <b>2 GyP</b></span></div>'+
- '<i class="hot" style="top:42px;left:6px">1</i><i class="hot" style="top:4px;right:6px">2</i><i class="hot" style="bottom:52px;left:4px">3</i><i class="hot" style="bottom:52px;right:6px">4</i></div>'+
- '<ol class="legend"><li><b>Típus</b> (bal felső sarok): ezt a típust költöd el az akcióidhoz – általában egy ugyanilyen típusú tisztáson.</li><li><b>Név</b>: hogy tudd, mit dobsz el fájó szívvel.</li><li><b>Gyártási költség</b> (bal alsó sarok): ennyi és ilyen típusú gyártóelemedet kell aktiválnod, hogy legyártsd.</li><li><b>Hatás</b>: amit gyártáskor kapsz – itt egy kard és 2 győzelmi pont. <i>(A kártya kitalált példa.)</i></li></ol></div></div>'+
+ '<div class="anat"><div class="bigcard" aria-hidden="true"><div class="bc-top">'+suit('roka')+'<span class="bc-cost">'+suit('roka')+suit('roka')+'</span></div><div class="bc-art">🗡️</div><div class="bc-bot"><span class="bc-cost">'+suit('roka')+suit('roka')+'</span><span class="bc-txt"><b>Rókanépek pengéje</b>🗡️ kard, +2 GyP<br>Ezután dobd el.</span></div>'+
+ '<i class="hot" style="top:42px;left:6px">1</i><i class="hot" style="bottom:68px;left:4px">2</i><i class="hot" style="bottom:68px;right:52px">3</i><i class="hot" style="bottom:6px;right:6px">4</i></div>'+
+ '<ol class="legend"><li><b>Típus</b> (bal felső sarok): ezt a típust költöd el az akcióidhoz – általában egy ugyanilyen típusú tisztáson.</li><li><b>Gyártási költség</b> (bal alsó sarok): ennyi és ilyen típusú gyártóelemedet kell aktiválnod, hogy legyártsd. Kicsiben a jobb felső sarokban is ott van.</li><li><b>Név</b>: hogy tudd, mit dobsz el fájó szívvel.</li><li><b>Hatás</b>: amit gyártáskor kapsz – itt egy kard és 2 győzelmi pont. <i>(Valódi kártya a közös pakliból, csak ott szebb a rajza.)</i></li></ol></div></div>'+
  '<div class="card"><h2>'+suit('madar')+' A madár dzsóker – de csak egy irányba!</h2><div class="grid2">'+
  '<div class="mini"><h3>❌ Madár helyett más? NEM.</h3><p>Ha <b>madár</b>kártyát kell elköltened, csak madár jó. Ezt hívják <b>fordított helyettesítésnek</b> – és tilos.</p></div>'+
  '<div class="mini"><h3>✅ Más helyett madár? IGEN.</h3><p>Ha róka-, nyúl- vagy egérkártya kell, bármikor adhatsz helyette <b>madarat</b> – akár többet is egyszerre.</p></div>'+
@@ -1059,15 +1062,15 @@ add({id:'kartyak',group:'alap',no:6,icon:'🃏',title:'Kártyák',
  ]});
 
 /* ---------- 7. Gyártás ---------- */
-var ITEM={zsak:['🎒','zsák'],csizma:['🥾','csizma'],kard:['🗡️','kard'],teaskanna:['🫖','tea'],ijpuska:['🏹','íjpuska']};
+var ITEM={zsak:['🎒','zsák'],csizma:['🥾','csizma'],kard:['🗡️','kard'],teaskanna:['🫖','tea'],ijpuska:['🏹','számszeríj']};
 var CARDS=[
- {id:'zsak',s:'eger',name:'Foltozott zsák',cost:['eger'],item:'zsak',vp:1},
- {id:'csizma',s:'nyul',name:'Hétmérföldes csizma',cost:['nyul'],item:'csizma',vp:1},
- {id:'kard',s:'roka',name:'Kétélű kard',cost:['roka','roka'],item:'kard',vp:2},
- {id:'tea',s:'madar',name:'Bármikor-tea',cost:['any'],item:'teaskanna',vp:2},
- {id:'ij',s:'roka',name:'Nyikorgó íjpuska',cost:['roka'],item:'ijpuska',vp:1},
- {id:'kez1',s:'eger',name:'Szorgos kezek',cost:['roka','eger'],persist:'Folyamatos: reggelente fütyörészve ébredsz.'},
- {id:'kez2',s:'nyul',name:'Szorgos kezek',cost:['eger'],persist:'Folyamatos: ugyanaz, mint a másik.'}
+ {id:'zsak',s:'eger',name:'Zsákbaegér',cost:['eger'],item:'zsak',vp:1},
+ {id:'csizma',s:'nyul',name:'Baráti látogatás',cost:['nyul'],item:'csizma',vp:1},
+ {id:'kard',s:'roka',name:'Rókanépek pengéje',cost:['roka','roka'],item:'kard',vp:2},
+ {id:'ij',s:'madar',name:'Számszeríj',cost:['roka'],item:'ijpuska',vp:1},
+ {id:'kod1',s:'eger',name:'Kódfejtők',cost:['eger'],persist:'Folyamatos: Nappalonként egyszer megnézheted egy másik játékos kezét.'},
+ {id:'kod2',s:'eger',name:'Kódfejtők',cost:['eger'],persist:'Folyamatos: ugyanaz, mint a másik. Kettő van belőle a pakliban.'},
+ {id:'elojog',s:'madar',name:'Királyi előjog',cost:['any','any','any','any'],persist:'Folyamatos: Pirkadatkor eldobhatod, és minden tisztásért, amelyet uralsz, 1 GyP-t kapsz.'}
 ];
 function costIco(c){return c==='any'?'<span class="anysuit" title="bármilyen típus">?</span>':suit(c);}
 add({id:'gyartas',group:'alap',no:7,icon:'🔨',title:'Gyártás',
@@ -1084,7 +1087,7 @@ add({id:'gyartas',group:'alap',no:7,icon:'🔨',title:'Gyártás',
  '<div class="mini"><h3>📜 Azonnali hatás</h3><p>Végrehajtod, majd eldobod a lapot. Ha <b>tárgyat</b> ábrázol, elveszed a térkép közös <b>tárgykészletéből</b>, a frakciótáblád <b>Gyártott tárgyak</b> mezőjére teszed, és megkapod a kártyán lévő <b>győzelmi pontot</b>. Ha a tárgy elfogyott a készletből, a lapot nem gyárthatod le.</p></div>'+
  '<div class="mini"><h3>🪨 Folyamatos hatás</h3><p>A játékteredre kerül (a frakciótáblád alá csúsztatod), és mostantól tiéd a képesség. Két egyforma folyamatos hatásod nem lehet.</p></div></div>'+
  '<div class="tip">Mire jó egy tárgy, ha nem vagy Csavargó? <b>Pontot ér</b> – és a Csavargó segítségért cserébe elviheti tőled. A rajtaütés- és dominanciakártyák nem gyárthatók.</div></div>'+
- '<div class="card"><h2>🏭 Műhelyszimulátor</h2><p>Te vagy a <span class="c-macska"><b>Márkinő</b></span>: van 2 műhelyed '+sn('roka')+'-tisztásokon és 1 '+sn('eger')+'-tisztáson. Kattints egy lapra a kezedben, hogy legyártsd! Ha minden műhely elfogyott, kezdj <b>új fordulót</b>. <i>(A lapok kitalált példák.)</i></p>'+
+ '<div class="card"><h2>🏭 Műhelyszimulátor</h2><p>Te vagy a <span class="c-macska"><b>Márkinő</b></span>: van 2 műhelyed '+sn('roka')+'-tisztásokon és 2 '+sn('eger')+'-tisztásokon. Kattints egy lapra a kezedben, hogy legyártsd! Ha minden műhely elfogyott, kezdj <b>új fordulót</b>. <i>(Ezek valódi lapok a közös pakliból.)</i></p>'+
  '<div class="boxes" style="margin-top:0"><div class="box"><h4>Műhelyeid</h4><div class="ws" id="ws"></div></div><div class="box"><h4>Közös tárgykészlet</h4><div id="sup"></div></div></div>'+
  '<h3 style="margin-top:14px">Kezed</h3><div class="hand" id="chand"></div>'+
  '<div class="boxes"><div class="box"><h4>Gyártott tárgyak</h4><div id="items"><span class="muted">még üres</span></div></div><div class="box"><h4>Játéktér (folyamatos hatások)</h4><div id="play"><span class="muted">még üres</span></div></div><div class="box"><h4>Győzelmi pontjaid</h4><div style="font:900 30px Georgia,serif" id="cvp">0</div></div></div>'+
@@ -1092,7 +1095,7 @@ add({id:'gyartas',group:'alap',no:7,icon:'🔨',title:'Gyártás',
  '<div class="msg" id="cmsg">Válassz egy lapot!</div></div>';},
  mount:function(root){
   var K;
-  function reset(){K={ws:[{s:'roka',u:0},{s:'roka',u:0},{s:'eger',u:0}],vp:0,sup:{zsak:2,csizma:2,kard:2,teaskanna:2,ijpuska:0},items:[],play:[],hand:CARDS.map(function(c){return c.id;}),turn:1,n:0};draw();msg('Válassz egy lapot!');}
+  function reset(){K={ws:[{s:'roka',u:0},{s:'roka',u:0},{s:'eger',u:0},{s:'eger',u:0}],vp:0,sup:{zsak:2,csizma:2,kard:2,teaskanna:2,ijpuska:0},items:[],play:[],hand:CARDS.map(function(c){return c.id;}),turn:1,n:0};draw();msg('Válassz egy lapot!');}
   function msg(h,cls){var m=$('#cmsg',root);m.className='msg'+(cls?' '+cls:'');m.innerHTML=h;}
   function card(id){return CARDS.filter(function(c){return c.id===id;})[0];}
   function draw(){
@@ -1112,7 +1115,7 @@ add({id:'gyartas',group:'alap',no:7,icon:'🔨',title:'Gyártás',
     var spec=c.cost.filter(function(x){return x!=='any';}), any=c.cost.filter(function(x){return x==='any';});
     for(i=0;i<spec.length;i++){s=spec[i];w=-1;K.ws.forEach(function(x,j){if(w<0&&!x.u&&x.s===s&&use.indexOf(j)<0)w=j;});
       if(w<0){fail(c.id,K.ws.some(function(x){return x.s===s;})?'⏳ Nincs elég <b>aktiválatlan</b> '+sn(s)+'-műhelyed ebben a fordulóban. Minden műhely fordulónként csak egyszer használható – próbáld az új fordulóban!':'🚫 Nincs műhelyed '+sn(s)+'-tisztáson, így ezt a lapot most semmiképp sem tudod legyártani.');return;} use.push(w);}
-    for(i=0;i<any.length;i++){w=-1;K.ws.forEach(function(x,j){if(w<0&&!x.u&&use.indexOf(j)<0)w=j;}); if(w<0){fail(c.id,'⏳ Nincs több aktiválatlan műhelyed ebben a fordulóban. Kezdj új fordulót!');return;} use.push(w);}
+    for(i=0;i<any.length;i++){w=-1;K.ws.forEach(function(x,j){if(w<0&&!x.u&&use.indexOf(j)<0)w=j;}); if(w<0){fail(c.id,'⏳ Nincs elég aktiválatlan műhelyed ebben a fordulóban: ehhez a laphoz '+c.cost.length+' kell. Kezdj új fordulót!');return;} use.push(w);}
     use.forEach(function(j){K.ws[j].u=1;});
     K.hand=K.hand.filter(function(x){return x!==c.id;}); K.n++;
     if(c.item){K.sup[c.item]--;K.items.push(c.item);K.vp+=c.vp;msg('✔ Legyártottad: <b>'+c.name+'</b>! A '+ITEM[c.item][1]+' a Gyártott tárgyak közé került, és kaptál <b>'+c.vp+' GyP</b>-t. A lap a dobópakliba ment.','good');floaty('+'+c.vp+' GyP',$('#cvp',root));}
@@ -1298,7 +1301,7 @@ var SETUP=[
  ['Pontjelölők a 0-ra','Minden résztvevő frakció pontjelölője a pontsáv „0” mezőjére kerül.'],
  ['Kezdőkéz','Keverjétek meg az 54 lapos közös paklit, és mindenki húz 3 lapot. Két játékosnál előbb vegyétek ki a 4 dominanciakártyát!'],
  ['Romok','A 4 romlapka a térkép „R” betűs építéshelyeire kerül.'],
- ['Tárgykészlet','A tárgylapkák a térkép tetején lévő mezőkre kerülnek. 2 csizma, 2 zsák, 1 íjpuska, 1 kalapács, 2 kard, 2 tea és 2 pénzkupac. (A magyar Törvény 2-2 íjpuskát és kalapácsot ír, de ez elírás: a dobozban lévő többi a Csavargó „I” (induló) és „R” (rom) jelű tárgyai közé tartozik.)'],
+ ['Tárgykészlet','A tárgylapkák a térkép tetején lévő mezőkre kerülnek. 2 csizma, 2 zsák, 1 számszeríj, 1 kalapács, 2 kard, 2 tea és 2 pénzkupac. (A magyar Törvény 2-2 számszeríjat és kalapácsot ír, de ez elírás: a dobozban lévő többi a Csavargó „I” (induló) és „R” (rom) jelű tárgyai közé tartozik.)'],
  ['Egyéb kellékek','Kiosztjátok az áttekintéskártyákat, a két kocka a tábla mellé kerül.'],
  ['Frakciók előkészítése','A frakciótáblák hátoldala szerint, ebben a sorrendben: Márkinő (A) → Sasfészek (B) → Szövetség (C) → Csavargó (D).']
 ];
@@ -1870,7 +1873,7 @@ var LEAD={
  epito:{N:'Építő',c:['t','m'],d:'Gyártáskor nem érdekli a kereskedelem megvetése: a tárgyakért a kártyán álló teljes pontot megkapja.',m:'Annak való, aki gyártani szeretne. A többi sas csak a csőrét húzza.'},
  karizma:{N:'Karizmatikus',c:['t','h'],d:'Minden Toborzásnál 1 helyett 2 harcost <b>kell</b> letennie.',m:'Gyorsan nő a sereg. De vigyázz: ha elfogynak a harcosaid, nem tudsz kettőt letenni – és jön a zavargás!'},
  parancs:{N:'Parancsnok',c:['m','h'],d:'Harcban, támadóként +1 extra találatot visz be.',m:'Aki szereti, ha recseg a bokor. A Harc oszlopban viszont mindig kell lennie kit megtámadni.'},
- zsarnok:{N:'Zsarnok',c:['m','e'],d:'Ha harcban levesz legalább 1 ellenséges épületet vagy jelzőt, +1 extra GyP-t kap.',m:'Gyors fészekrakás a játék elején. Később gond: a fészkek és az építéshelyek is elfogynak.'}
+ zsarnok:{N:'Kényúr',c:['m','e'],d:'Ha harcban levesz legalább 1 ellenséges épületet vagy jelzőt, +1 extra GyP-t kap.',m:'Gyors fészekrakás a játék elején. Később gond: a fészkek és az építéshelyek is elfogynak.'}
 };
 var LK=['epito','karizma','parancs','zsarnok'];
 function lcols(l){return LEAD[l].c.map(function(c){return DCOL.filter(function(d){return d[0]===c;})[0][1];}).join(' + ');}
@@ -2090,7 +2093,7 @@ add({id:'sas',group:'frakcio',no:'B',icon:'🦅',color:'var(--eyrie)',title:'Sas
      if(c==='t'){var q=S.L==='karizma'?2:1;x.w.sas=wn(x,'sas')+q;d.done=true;A.draw();A.float(k,'+'+q+' 🦅');next('📯 '+q+' új harcos '+MQ_INE[k]+(q>1?' (Karizmatikus vezető: kettőt kell)':'')+'.');return;}
      if(c==='m'){S.sel=k;S.cnt=Math.max(1,Math.min(3,wn(x,'sas')));A.draw();A.msg('<b>'+k+'</b> kiválasztva ('+wn(x,'sas')+' sas). Állítsd be a létszámot, majd kattints egy villogó szomszédra!');return;}
      if(c==='h'){var f=foes(x,'sas')[0],r=duel(x,'sas',f,{roll:A.mis().dice,xa:S.L==='parancs'?1:0,xaT:'Parancsnok: +1 találat'}),z=r.vp&&S.L==='zsarnok'?1:0;S.vp+=r.vp+z;d.done=true;A.draw();A.float(k,r.vp+z?'+'+(r.vp+z)+' GyP':'⚔️');
-       next('⚔️ Harc '+MQ_INE[k]+': '+r.txt+(r.vp?' · <b>+'+r.vp+' GyP</b>':'')+(z?' <b>+1</b> (Zsarnok)':'')+'.');return;}
+       next('⚔️ Harc '+MQ_INE[k]+': '+r.txt+(r.vp?' · <b>+'+r.vp+' GyP</b>':'')+(z?' <b>+1</b> (Kényúr)':'')+'.');return;}
      x.b.push(piece('feszek'));d.done=true;A.draw();A.float(k,'🪺');next('🪺 Új fészek '+MQ_INE[k]+'! (Pont majd Este jár érte.)');
    }});
   A.load(0);
@@ -2324,20 +2327,23 @@ add({id:'szov',group:'frakcio',no:'C',icon:'🐰',color:'var(--alliance)',title:
  ]});
 
 /* ---------- Frakció D: Csavargó ---------- */
-var KI={csizma:['🥾','csizma'],faklya:['🔥','fáklya'],kard:['🗡️','kard'],kalapacs:['🔨','kalapács'],ijpuska:['🏹','íjpuska'],zsak:['🎒','zsák'],tea:['🫖','tea'],erme:['🪙','pénzkupac']};
+var KI={csizma:['🥾','csizma'],faklya:['🔥','fáklya'],kard:['🗡️','kard'],kalapacs:['🔨','kalapács'],ijpuska:['🏹','számszeríj'],zsak:['🎒','zsák'],tea:['🫖','tea'],erme:['🪙','pénzkupac']};
 var KTR={tea:1,erme:1,zsak:1};
 var KCH={
  tolvaj:{N:'Tolvaj',it:['csizma','faklya','tea','kard'],sp:'Lopás',d:'Kimerít 1 fáklyát, és elvesz egy <b>véletlenszerű lapot</b> egy olyan játékostól, aki a tisztásán van.',m:'A lap jól jön segítéshez. Az áldozat a saját lapját kapja vissza ajándékba. Elegáns.'},
- ezermester:{N:'Ezermester',it:['csizma','faklya','zsak','kalapacs'],sp:'Alkalmi munka',d:'Kimerít 1 fáklyát, és kivesz a <b>dobópakliból</b> egy lapot, amely egyezik a tisztása típusával (madár mindig jó).',m:'Kalapáccsal kezd, így azonnal tud gyártani és javítani. A kedvenc lapjait újra meg újra elővarázsolja.'},
- erdojaro:{N:'Erdőjáró',it:['csizma','faklya','ijpuska','kard'],sp:'Rejtekhely',d:'Kimerít 1 fáklyát, és <b>megjavít 3 sérült tárgyat</b>. Ezután azonnal véget ér a Nappala.',m:'A harcias típus. Verekszik, bekötözi a sebeit, és közben úgy tesz, mintha így tervezte volna.'}
+ ezermester:{N:'Bádogos',it:['csizma','faklya','zsak','kalapacs'],sp:'Napszámos munka',d:'Kimerít 1 fáklyát, és kivesz a <b>dobópakliból</b> egy lapot, amely egyezik a tisztása típusával (madár mindig jó).',m:'Kalapáccsal kezd, így azonnal tud gyártani és javítani. A kedvenc lapjait újra meg újra elővarázsolja.'},
+ erdojaro:{N:'Erdőőr',it:['csizma','faklya','ijpuska','kard'],sp:'Rejtekhely',d:'Kimerít 1 fáklyát, és <b>megjavít 3 sérült tárgyat</b>. Ezután azonnal véget ér a Nappala.',m:'A harcias típus. Verekszik, bekötözi a sebeit, és közben úgy tesz, mintha így tervezte volna.'}
 };
 var KREL=[['Közömbös',0,1],['+1 GyP',1,2],['+2 GyP',2,3],['+2 GyP<br>Szövetséges',2,0]];
 function itmHTML(i,a){return '<'+(a?'button type="button"':'span')+' class="itm'+(i.ex?' ex':'')+(i.dm?' dm':'')+(a&&a.c?' '+a.c:'')+'"'+(a?' data-d="it" data-i="'+a.i+'"':'')+'><i>'+KI[i.id][0]+'</i>'+KI[i.id][1]+'</'+(a?'button':'span')+'>';}
 function relHTML(rel,cnt){return '<div class="rel">'+Object.keys(rel).map(function(f){var r=rel[f];return '<div class="relr" style="--rc:'+FCOL[f]+'"><span>'+fac(f)+'<b>'+FN[f]+'</b></span>'+KREL.map(function(k,i){return '<span class="'+(r===i?'here':'')+'">'+(r===i?warrior(f):'')+k[0]+(k[2]&&r===i?'<small>még '+(k[2]-((cnt||{})[f]||0))+' segítés →</small>':'')+'</span>';}).join('')+'<span class="host'+(r<0?' here':'')+'">'+(r<0?warrior(f):'')+'Ellenséges</span></div>';}).join('')+'</div>';}
-var KQ=[
- {s:'roka',a:'faklya',b:'kard',n:'Medveriasztás'},{s:'roka',a:'csizma',b:'erme',n:'Vásári futár'},{s:'roka',a:'kalapacs',b:'tea',n:'Szivárgó tető'},
- {s:'nyul',a:'csizma',b:'faklya',n:'Eltévedt kisnyúl'},{s:'nyul',a:'kard',b:'csizma',n:'Répaőrség'},{s:'nyul',a:'zsak',b:'faklya',n:'Éjféli csomag'},
- {s:'eger',a:'kard',b:'kalapacs',n:'Sajtpince-ostrom'},{s:'eger',a:'csizma',b:'zsak',n:'Lakodalmi fuvar'},{s:'eger',a:'faklya',b:'csizma',n:'Padlás-felderítés'}
+var KQ=[ /* a valódi 15 küldetéskártya; a küldetések (KOM) a sorszámukkal hivatkoznak rájuk */
+ {s:'roka',a:'tea',b:'csizma',n:'Megbízatás'},{s:'roka',a:'tea',b:'erme',n:'Adománygyűjtés'},{s:'roka',a:'csizma',b:'zsak',n:'Anyagbeszerzés'},
+ {s:'nyul',a:'faklya',b:'kard',n:'Őrszolgálat'},{s:'nyul',a:'tea',b:'csizma',n:'Megbízatás'},{s:'nyul',a:'kard',b:'kard',n:'Banditák elűzése'},
+ {s:'eger',a:'faklya',b:'kard',n:'Őrszolgálat'},{s:'eger',a:'csizma',b:'zsak',n:'Anyagbeszerzés'},{s:'eger',a:'csizma',b:'csizma',n:'Védőkíséret'},
+ {s:'roka',a:'faklya',b:'tea',n:'Felszólalás'},{s:'roka',a:'faklya',b:'kalapacs',n:'Fészerjavítás'},
+ {s:'nyul',a:'faklya',b:'tea',n:'Felszólalás'},{s:'nyul',a:'faklya',b:'ijpuska',n:'Medve elzavarása'},
+ {s:'eger',a:'faklya',b:'ijpuska',n:'Medve elzavarása'},{s:'eger',a:'kard',b:'kard',n:'Banditák elűzése'}
 ];
 var KOM=[
  {id:'m1',t:'1. Első nap a vadonban',ph:'pirkadat',ch:'tolvaj',pos:'e1',it:['csizma','faklya','tea','kard'],hand:['roka','nyul','eger'],ruins:{E:'kalapacs',H:'zsak'},craft:{macska:['csizma']},
@@ -2353,15 +2359,15 @@ var KOM=[
   intro:'Hat tárgyad van, és <b>2 egérküldetést</b> már teljesítettél. A Szövetséggel is jól állsz: 2 további segítés <b>egy fordulón belül</b>, és +2 pont.',
   goal:'Szerezz legalább <b>5 pontot</b> ebben a Nappalban! Minden tárgy csak egyszer használható, úgyhogy oszd be őket.',
   check:function(S){return S.vp>=5;},
-  hints:['A harmadik egérküldetés 3 pontot ér, mert minden eddigi azonos típusúért 1 jár. A másik 2 pontot a Szövetségnél keresd.','F-ben: egérküldetés (kard + kalapács) → 3 GyP. Csizmával át C-be, ott a maradék két tárggyal kétszer segítsd a Szövetséget nyúl- és madárlappal → +2 GyP.'],
+  hints:['A harmadik egérküldetés 3 pontot ér, mert minden eddigi azonos típusúért 1 jár. A másik 2 pontot a Szövetségnél keresd.','F-ben: egérküldetés (fáklya + kard) → 3 GyP. Csizmával át C-be, ott két másik tárggyal kétszer segítsd a Szövetséget nyúl- és madárlappal → +2 GyP.'],
   win:'Azonos típusú küldetéseket gyűjteni nagyon megéri: az 1., a 2., a 3. … egyre többet ér.',
-  say:'Hős vagy! A sajtpincét megvédted, a Szövetség pedig már a születésnapodra is meghív.'},
+  say:'Hős vagy! Az őrségedben az egerek végre kialudták magukat, a Szövetség pedig már a születésnapodra is meghív.'},
  {id:'m3',t:'3. Rossz társaság',ph:'nappal',ch:'erdojaro',pos:'E',it:['ijpuska','kard','kard','kalapacs','csizma','faklya'],hand:['nyul'],ruins:{},craft:{},dice:[2,1],
   cl:{A:'macska1',B:'macska1',C:'macska1',D:'macska1',E:'macska2 malom fa',F:'sas2',G:'szov1 szimp',H:'sas3 feszek'},rel:{macska:0,sas:0,szov:0},qs:[1,4,8],
   intro:'A Márkinő egyelőre közömbös. De ha leveszed egy harcosát, <b>ellenségessé</b> válik – és onnantól a harcban levett minden eleméért +1 pont jár (Hírhedtség).',
   goal:'Szerezz <b>5 pontot</b> E-ben, és ne maradjon 1-nél több sérült tárgyad!',
   check:function(S){return S.vp>=5&&S.it.filter(function(i){return i.dm;}).length<=1;},
-  hints:['Amelyik harcossal megharagítod a Márkinőt, az nem ér Hírhedtség-pontot. Olcsóbb tehát egy <b>Csapásméréssel</b> (íjpuska) kezdeni.','Csapásmérés → aztán két Harc a két karddal. Ha találatot kapsz, <b>ne a kardodat</b> áldozd fel: a sértetlen kardjaid száma a dobott találataid felső határa!'],
+  hints:['Amelyik harcossal megharagítod a Márkinőt, az nem ér Hírhedtség-pontot. Olcsóbb tehát egy <b>Csapásméréssel</b> (számszeríj) kezdeni.','Csapásmérés → aztán két Harc a két karddal. Ha találatot kapsz, <b>ne a kardodat</b> áldozd fel: a sértetlen kardjaid száma a dobott találataid felső határa!'],
   win:'Az elsőért semmi, utána minden elemért +1, a malomért és a fáért külön +1. Viszont a macskás tisztásokra mostantól két csizma kell.',
   say:'Hát… ezzel a barátsággal végeztünk. De micsoda pontok! A Márkinő mostantól fényképpel keres.'},
  {id:'m4',t:'🎒 Négynapos kaland',ph:'pirkadat',long:true,pos:'e1',it:[],hand:[],ruins:{},craft:{macska:['kard'],sas:['erme'],szov:['tea']},
@@ -2411,7 +2417,7 @@ add({id:'kosza',group:'frakcio',no:'D',icon:'🦝',color:'var(--vaga)',title:'Cs
  mini('🔥 Felfedezés','1 fáklya: elvesz egy tárgyat a tisztásod romjából, és <b>+1 GyP</b>.')+
  mini('🤝 Segítés','<b>Bármilyen</b> 1 tárgy, és egy lap, amely egyezik a tisztásoddal. A lapot egy ott lévő játékosnak adod, és elveheted 1 gyártott tárgyát.')+
  mini('📜 Küldetés','A lapon látható 2 tárgy, a küldetés típusával egyező tisztáson. Jutalom: 1 GyP minden ilyen típusú kész küldetésedért (ezzel együtt), <b>vagy</b> 2 lap.')+
- mini('🏹 Csapásmérés','1 íjpuska: leveszel egy harcost a tisztásodról. Ha annak a játékosnak nincs ott harcosa, akkor egy épületét vagy jelzőjét.')+
+ mini('🏹 Csapásmérés','1 számszeríj: leveszel egy harcost a tisztásodról. Ha annak a játékosnak nincs ott harcosa, akkor egy épületét vagy jelzőjét.')+
  mini('🔨 Javítás','1 kalapács: 1 sérült tárgy visszakerül. (A kimerült kimerült marad.)')+
  mini('🔨 Gyártás','Annyi kalapács, ahány szimbólum a kártyán van; mind a jelenlegi tisztásod típusát adja. A gyártott tárgy azonnal a tiéd.')+
  mini('🎭 Speciális','1 fáklya: a karaktered saját akciója.')+'</div></div>'+
@@ -2420,7 +2426,7 @@ add({id:'kosza',group:'frakcio',no:'D',icon:'🦝',color:'var(--vaga)',title:'Cs
  '<div class="tip red"><b>Ellenséges:</b> ha leveszed egy nem ellenséges frakció harcosát, azonnal az lesz. Innentől a <b>saját fordulódban, harcban</b> levett minden eleméért +1 GyP (a harcost kivéve, amellyel megharagítottad). Cserébe +1 csizma, ha a harcosaihoz lépsz, és segítéssel sosem békül ki.</div></div></div>'+
  '<div class="card"><h2>⚖️ Tarisznya-ellenőr</h2><p>Este ennyi tárgy lehet összesen a <b>Tarisznyában</b> és a <b>Sérültek</b> mezőn: <b>6</b>, plusz 2 minden felfordított zsákért a sávon. A sávon lévő, felfordított 🫖 🪙 🎒 nem számít bele. A fölösleg végleg kikerül a játékból!</p><div class="scen" id="bp"></div></div>'+
  '<div class="card"><h2>🏆 Dominancia másképp</h2><p>A Csavargó nem győzhet dominanciakártyával a szokásos módon. <b>4 vagy több játékos</b> esetén viszont – legalább 10 ponttal – egy ilyen lappal <b>koalíciót</b> köthet a legkevesebb pontú játékossal. Innentől nem gyűjt pontot: ha a társa nyer, ő is nyer.</p></div>'+
- '<div class="card"><h2>🗺️ Vándorúton – küldetések</h2><p>Három fejtörő és egy négynapos kaland. A fák közti foltok az erdők: oda csak te léphetsz.</p><p class="muted">Gyártás és szövetséges harcosokkal mozgás/harc most nincs. A küldetések nevét Móric találta ki.</p>'+fsimHTML('koszaS','kosza')+'</div>'+
+ '<div class="card"><h2>🗺️ Vándorúton – küldetések</h2><p>Három fejtörő és egy négynapos kaland. A fák közti foltok az erdők: oda csak te léphetsz.</p><p class="muted">Gyártás és szövetséges harcosokkal mozgás/harc most nincs. A küldetések a játék valódi küldetéskártyái.</p>'+fsimHTML('koszaS','kosza')+'</div>'+
  tipsH('🧭 Móric vándortippjei',[
  '<b>Először tárgy, aztán pont.</b> Az első fordulókban járd végig a romokat: minden felfedezés egy új tárgy és 1 pont. Segítéssel a többiek gyártott tárgyait is elviheted.',
  '<b>Gyűjts csizmát!</b> Minden Mozgás egy csizmába kerül, ellenséges harcosokhoz kettőbe. Egyetlen csizmával fordulónként csak egyet léphetsz, meg persze a Surranást.',
@@ -2495,7 +2501,7 @@ add({id:'kosza',group:'frakcio',no:'D',icon:'🦝',color:'var(--vaga)',title:'Cs
      return [['round','🌅 Következő nap',S.over||!!S.dmg,' go']];},
    sub:function(S){
      if(S.mode==='char')return '<b>Ki vagy te?</b><div class="ldr" style="margin-top:8px">'+Object.keys(KCH).map(function(k){return '<button type="button" class="ldrb" data-x="char" data-l="'+k+'"><b>'+KCH[k].N+'</b><small>'+KCH[k].it.map(function(i){return KI[i][0];}).join(' ')+' · '+KCH[k].sp+'</small></button>';}).join('')+'</div>';
-     if(S.mode==='ht'||S.mode==='str'||S.mode==='steal')return '<b>'+(S.mode==='ht'?'Kit támadsz meg?':S.mode==='str'?'Kire céloz az íjpuska?':'Kitől lopsz?')+'</b> <span class="row" style="display:inline-flex;gap:6px">'+foesH(S).map(function(f){return '<button type="button" class="btn sm" data-x="foe" data-f="'+f+'">'+fac(f)+' '+FN[f]+(S.rel[f]<0?' (ellenséges)':'')+'</button>';}).join('')+'</span>';
+     if(S.mode==='ht'||S.mode==='str'||S.mode==='steal')return '<b>'+(S.mode==='ht'?'Kit támadsz meg?':S.mode==='str'?'Kire céloz a számszeríj?':'Kitől lopsz?')+'</b> <span class="row" style="display:inline-flex;gap:6px">'+foesH(S).map(function(f){return '<button type="button" class="btn sm" data-x="foe" data-f="'+f+'">'+fac(f)+' '+FN[f]+(S.rel[f]<0?' (ellenséges)':'')+'</button>';}).join('')+'</span>';
      if(S.mode==='aid')return '<b>Segítés:</b> '+(S.card===null?'① válassz egy egyező lapot a kezedből':'① '+mcard(S.hand[S.card]))+' · '+(S.item===null?'② kattints egy friss tárgyra':'② '+KI[S.it[S.item].id][0]+' '+KI[S.it[S.item].id][1])+' · ③ kinek adod? <span class="row" style="display:inline-flex;gap:6px">'+foesH(S).map(function(f){return '<button type="button" class="btn sm" data-x="aidto" data-f="'+f+'"'+(S.card===null||S.item===null?' disabled':'')+'>'+fac(f)+' '+FN[f]+(S.craft[f]&&S.craft[f].length?' ('+S.craft[f].map(function(i){return KI[i][0];}).join('')+')':'')+'</button>';}).join('')+'</span>';
      if(S.mode==='take')return '<b>'+FN[S.tf]+' gyártott tárgyai közül elvehetsz egyet:</b> '+S.craft[S.tf].map(function(i,j){return '<button type="button" class="btn sm" data-x="take" data-j="'+j+'">'+KI[i][0]+' '+KI[i][1]+'</button>';}).join(' ')+' <button type="button" class="btn sm" data-x="take" data-j="-1">Nem kérek</button>';
      if(S.mode==='rew')return '<b>Jutalom:</b> <button type="button" class="btn sm" data-x="rew" data-r="vp">🏆 '+S.dq[S.rs]+' GyP</button> <button type="button" class="btn sm" data-x="rew" data-r="c">🃏 2 lap</button>';
@@ -2534,7 +2540,7 @@ add({id:'kosza',group:'frakcio',no:'D',icon:'🦝',color:'var(--vaga)',title:'Cs
      f=foesH(S);
      if(a==='sp'){
        if(S.ch==='tolvaj'){if(!f.length){A.msg('🚫 Nincs itt senki, akit megszabadíthatnál egy laptól.','bad');return;}S.mode='steal';A.draw();return;}
-       if(S.ch==='ezermester'){var s=MQP[S.pos].s,j=S.disc.indexOf(s);if(j<0)j=S.disc.indexOf('madar');if(j<0){A.msg('🚫 A dobópakliban nincs egyező lap.','bad');return;}use(S,'faklya');var z=S.disc.splice(j,1)[0];S.hand.push(z);A.draw();A.msg('🎭 Alkalmi munka: '+mcard(z)+' visszakerült a dobópakliból a kezedbe.','good');return;}
+       if(S.ch==='ezermester'){var s=MQP[S.pos].s,j=S.disc.indexOf(s);if(j<0)j=S.disc.indexOf('madar');if(j<0){A.msg('🚫 A dobópakliban nincs egyező lap.','bad');return;}use(S,'faklya');var z=S.disc.splice(j,1)[0];S.hand.push(z);A.draw();A.msg('🎭 Napszámos munka: '+mcard(z)+' visszakerült a dobópakliból a kezedbe.','good');return;}
        var dm=S.it.filter(function(i){return i.dm;});if(!dm.length){A.msg('Nincs mit javítani, kár lenne véget vetni a napnak.','bad');return;}use(S,'faklya');dm.slice(0,3).forEach(function(i){i.dm=false;});
        if(A.mis().long){A.act2('est','🎭 Rejtekhely: '+Math.min(3,dm.length)+' tárgy megjavítva, a Nappalodnak vége. ');}else{S.phase='este';S.mode=null;fin('🎭 Rejtekhely: '+Math.min(3,dm.length)+' tárgy megjavítva. A Nappalodnak vége!');}return;}
      if(!f.length){A.msg('🚫 Nincs itt egyetlen másik frakció sem.','bad');return;}
@@ -2542,7 +2548,7 @@ add({id:'kosza',group:'frakcio',no:'D',icon:'🦝',color:'var(--vaga)',title:'Cs
      S.mode=a;A.draw();A.msg(a==='ht'?'🗡️ Sértetlen kardjaid: <b>'+swords(S)+'</b> – ennyi a dobott találatod felső határa.':'🏹 A Csapásmérésnél nincs kockadobás és nincs visszaütés.');},
    subc:function(d){
      var S=A.S,c=here(S),f=d.f,t,r;
-     if(d.x==='char'){S.ch=d.l;S.it=KCH[d.l].it.map(function(i){return {id:i};});S.mode='slip';S.slip=true;A.draw();A.msg('🎭 Te vagy '+(d.l==='tolvaj'?'a':'az')+' <b>'+KCH[d.l].N+'</b>! '+SLT,'good');return;}
+     if(d.x==='char'){S.ch=d.l;S.it=KCH[d.l].it.map(function(i){return {id:i};});S.mode='slip';S.slip=true;A.draw();A.msg('🎭 Te vagy '+(d.l==='erdojaro'?'az':'a')+' <b>'+KCH[d.l].N+'</b>! '+SLT,'good');return;}
      if(d.x==='take'){var j=+d.j,g=j>=0?gain(S,S.craft[S.tf].splice(j,1)[0]):'';S.mode=null;fin(j>=0?'🎁 Zsebre vágtad: '+g+'. A gazdája nem szólhat bele.':'Udvarias vagy, nem vittél el semmit.');return;}
      if(d.x==='rew'){S.mode=null;if(d.r==='vp'){S.vp+=S.dq[S.rs];A.float(S.pos,'+'+S.dq[S.rs]+' GyP');fin('🏆 <b>+'+S.dq[S.rs]+' GyP</b> '+(S.rs==='eger'?'az ':'a ')+SN[S.rs]+'küldetéseidért.');}else fin('🃏 '+capit(drawTxt(S,2))+'.');return;}
      if(d.x==='aidto'){
@@ -2578,7 +2584,7 @@ add({id:'kosza',group:'frakcio',no:'D',icon:'🦝',color:'var(--vaga)',title:'Cs
        if(S.phase!=='nappal'||S.over){A.msg('Küldetést Nappal teljesíthetsz.','bad');return;}
        if(S.mode==='dmg'||S.mode==='take'||S.mode==='rew')return;
        var q=KQ[S.qs[i]];if(forest(S.pos)||MQP[S.pos].s!==q.s){A.msg('🚫 Ez '+sn(q.s)+'küldetés, '+sn(q.s)+'tisztáson kell állnod hozzá.','bad');return;}
-       if(!cnt(S,q.a)||!cnt(S,q.b)){A.msg('🚫 Hiányzik hozzá egy friss tárgy: kell '+KI[q.a][0]+' és '+KI[q.b][0]+'.','bad');return;}
+       if(cnt(S,q.a)<(q.a===q.b?2:1)||!cnt(S,q.b)){A.msg('🚫 Hiányzik hozzá egy friss tárgy: kell '+KI[q.a][0]+' és '+KI[q.b][0]+'.','bad');return;}
        use(S,q.a);use(S,q.b);S.dq[q.s]++;S.rs=q.s;S.qs[i]=draws(S);S.mode='rew';A.draw();A.msg('📜 <b>'+q.n+'</b> teljesítve! Kész '+SN[q.s]+'küldetéseid száma: <b>'+S.dq[q.s]+'</b>. Mit kérsz jutalmul?','good');}
    },
    card:function(i){var S=A.S;if(S.mode!=='aid'){A.msg('Lapot a <b>Segítéshez</b> használsz: válaszd ki az akciót, aztán a lapot és a tárgyat.');return;}
@@ -2902,7 +2908,7 @@ var GLOSS=[
  ['Fészek','Roost','Sasfészek: épület. Este a térképen álló fészkek száma ad pontot.'],
  ['Rendelet','Decree','Sasfészek: négy oszlop lapokkal; minden lapja kötelező akció.'],
  ['Zavargás','Turmoil','Sasfészek: ha a Rendelet egy akciója elakad. Pont-, lap- és vezetővesztés. Más fordításban: torzsalkodás.'],
- ['Vezető','Leader','Sasfészek: Építő, Karizmatikus, Parancsnok, Zsarnok.'],
+ ['Vezető','Leader','Sasfészek: Építő, Karizmatikus, Parancsnok, Kényúr (más fordításban: Zsarnok).'],
  ['Hű Vezír','Loyal Vizier','Sasfészek: 2 állandó madárlap a Rendeletben. Más fordításban: Hűséges Tanácsadó.'],
  ['Az erdő ura','Lords of the Forest','Sasfészek: döntetlennél is ő uralkodik.'],
  ['A kereskedelem megvetése','Disdain for Trade','Sasfészek: gyártott tárgyért csak 1 GyP.'],
@@ -2920,6 +2926,7 @@ var GLOSS=[
  ['Szervezkedés','Organize','Szövetség: 1 harcos helyére szimpátiajelző.'],
  ['Gerillaháború','Guerrilla War','Szövetség: védőként övé a nagyobb dobás.'],
  ['Küldetés','Quest','Csavargó: 2 tárgy kimerítése egyező tisztáson; pont vagy 2 lap.'],
+ ['Karakter','Character','Csavargó: Tolvaj, Bádogos vagy Erdőőr. Ettől függnek az induló tárgyai és a speciális akciója. Más fordításban: Tolvaj, Ezermester, Erdőjáró.'],
  ['Kapcsolatok','Relationships','Csavargó: Közömbös → Szövetséges, vagy Ellenséges.'],
  ['Kimerít','Exhaust','Csavargó: a tárgyat lefordítja, hogy cselekedjen.'],
  ['Sérült','Damaged','Csavargó: találatért ide kerül a tárgy; javítás vagy erdei esti pihenés kell neki.'],
@@ -2928,7 +2935,7 @@ var GLOSS=[
  ['Frissítés','Refresh','Csavargó: Pirkadatkor visszafordítja a kimerült tárgyait.'],
  ['Surranás','Slip','Csavargó: ingyen mozgás Pirkadatkor, erdőbe is.'],
  ['Segítés','Aid','Csavargó: lapot ad, tárgyat vihet el, javul a kapcsolat.'],
- ['Csapásmérés','Strike','Csavargó: íjpuskával levesz egy harcost.'],
+ ['Csapásmérés','Strike','Csavargó: számszeríjjal (más fordításban: íjpuskával) levesz egy harcost.'],
  ['Felfedezés','Explore','Csavargó: tárgy egy romból, +1 GyP.'],
  ['Hírhedtség','Infamy','Csavargó: ellenséges elemekért +1 GyP harcban.'],
  ['Tarisznya','Satchel','Csavargó: a sávon kívüli ép tárgyak helye.'],
